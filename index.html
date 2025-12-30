@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Trading Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">Stock Trader Pro</div>
+            </div>
+            
+            <nav class="nav-list">
+                <a href="#" class="nav-item active" data-tab="marketwatch">
+                    <div class="nav-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="nav-text">Market Watch</div>
+                </a>
+                <a href="#" class="nav-item" data-tab="signals">
+                    <div class="nav-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div class="nav-text">Trade Signals</div>
+                </a>
+                <a href="#" class="nav-item" data-tab="alerts">
+                    <div class="nav-icon"><i class="fas fa-bell"></i></div>
+                    <div class="nav-text">Alerts</div>
+                </a>
+                <a href="#" class="nav-item" data-tab="settings">
+                    <div class="nav-icon"><i class="fas fa-cog"></i></div>
+                    <div class="nav-text">Settings</div>
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">
+                    <h1>Stock Trading Platform</h1>
+                    <p>Real-time market data with buy/sell signals and alerts</p>
+                </div>
+                
+                <div class="header-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search stocks (Gold, Apple, Microsoft...)">
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <div class="user-avatar">TP</div>
+                        <div>
+                            <div style="font-weight: 600;">Trading Platform</div>
+                            <div style="font-size: 12px; color: #94a3b8;">Live Trading</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stock Selection -->
+            <div class="stock-selection">
+                <button class="stock-btn active" data-stock="gold">
+                    <div class="stock-btn-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <span>Gold (XAU)</span>
+                </button>
+                <button class="stock-btn" data-stock="apple">
+                    <div class="stock-btn-icon" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6);">
+                        <i class="fab fa-apple"></i>
+                    </div>
+                    <span>Apple (AAPL)</span>
+                </button>
+                <button class="stock-btn" data-stock="microsoft">
+                    <div class="stock-btn-icon" style="background: linear-gradient(135deg, #0ea5e9, #06b6d4);">
+                        <i class="fab fa-microsoft"></i>
+                    </div>
+                    <span>Microsoft (MSFT)</span>
+                </button>
+                <button class="stock-btn" data-stock="google">
+                    <div class="stock-btn-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <span>Google (GOOGL)</span>
+                </button>
+                <button class="stock-btn" data-stock="amazon">
+                    <div class="stock-btn-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fab fa-amazon"></i>
+                    </div>
+                    <span>Amazon (AMZN)</span>
+                </button>
+                <button class="stock-btn" data-stock="silver">
+                    <div class="stock-btn-icon" style="background: linear-gradient(135deg, #94a3b8, #64748b);">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <span>Silver (XAG)</span>
+                </button>
+                <button class="stock-btn" data-stock="tesla">
+                    <div class="stock-btn-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <span>Tesla (TSLA)</span>
+                </button>
+            </div>
+            
+            <!-- Market Watch Tab (Default) -->
+            <div id="marketwatch" class="tab-content active">
+                <!-- Stock Header will be updated by JavaScript -->
+                <div class="card" id="stockHeaderCard">
+                    <div class="stock-header">
+                        <div class="stock-info">
+                            <div class="stock-icon" id="stockIcon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div class="stock-details">
+                                <h2 id="stockName">Gold (XAU/USD)</h2>
+                                <div class="stock-meta" id="stockMeta">
+                                    <span>Commodity</span>
+                                    <span>USD</span>
+                                    <span>Spot Price</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stock-price">
+                            <div class="current-price" id="stockPrice">$1,832.45</div>
+                            <div class="price-change positive" id="stockChange">+0.68% (+$12.40)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart -->
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Market Overview -->
+                    <div class="grid-col-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">Market Overview</div>
+                                    <div class="card-subtitle" id="stockOverview">Real-time market performance for Gold</div>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="icon-btn"><i class="fas fa-download"></i></button>
+                                    <button class="icon-btn"><i class="fas fa-expand"></i></button>
+                                </div>
+                            </div>
+                            
+                            <div class="indicators">
+                                <div class="indicator">
+                                    <div class="indicator-label">
+                                        <div class="indicator-icon" id="signalIcon1">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div>
+                                            <div id="indicatorTitle1">Daily Performance</div>
+                                            <div class="card-subtitle" id="indicatorSub1">Up 0.68% today</div>
+                                        </div>
+                                    </div>
+                                    <div class="indicator-value positive" id="indicatorValue1">+0.68%</div>
+                                </div>
+                                
+                                <div class="indicator">
+                                    <div class="indicator-label">
+                                        <div class="indicator-icon" id="signalIcon2">
+                                            <i class="fas fa-trend-up"></i>
+                                        </div>
+                                        <div>
+                                            <div id="indicatorTitle2">Weekly Trend</div>
+                                            <div class="card-subtitle" id="indicatorSub2">Up 2.3% this week</div>
+                                        </div>
+                                    </div>
+                                    <div class="indicator-value positive" id="indicatorValue2">+2.3%</div>
+                                </div>
+                                
+                                <div class="indicator">
+                                    <div class="indicator-label">
+                                        <div class="indicator-icon" id="signalIcon3">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div>
+                                            <div id="indicatorTitle3">Volatility Index</div>
+                                            <div class="card-subtitle" id="indicatorSub3">Medium risk level</div>
+                                        </div>
+                                    </div>
+                                    <div class="indicator-value" id="indicatorValue3">Medium</div>
+                                </div>
+                                
+                                <div class="indicator">
+                                    <div class="indicator-label">
+                                        <div class="indicator-icon" id="signalIcon4">
+                                            <i class="fas fa-balance-scale"></i>
+                                        </div>
+                                        <div>
+                                            <div id="indicatorTitle4">Market Sentiment</div>
+                                            <div class="card-subtitle" id="indicatorSub4">62% Bullish</div>
+                                        </div>
+                                    </div>
+                                    <div class="indicator-value positive" id="indicatorValue4">Bullish</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Supply vs Demand -->
+                    <div class="grid-col-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">Supply vs Demand</div>
+                                    <div class="card-subtitle" id="supplyDemandTitle">Current market balance</div>
+                                </div>
+                            </div>
+                            
+                            <div class="sd-matrix">
+                                <div class="sd-box sd-supply">
+                                    <div class="sd-title">Supply</div>
+                                    <div class="sd-value" id="supplyValue">74%</div>
+                                    <div class="sd-label supply-label" id="supplyLabel">Tightening</div>
+                                </div>
+                                
+                                <div class="sd-box sd-demand">
+                                    <div class="sd-title">Demand</div>
+                                    <div class="sd-value" id="demandValue">88%</div>
+                                    <div class="sd-label demand-label" id="demandLabel">Increasing</div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 20px; font-size: 14px; color: #94a3b8; line-height: 1.5;" id="supplyDemandDesc">
+                                Central bank purchases and ETF inflows driving demand while mine production lags.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Market News -->
+                    <div class="grid-col-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">Market News</div>
+                                    <div class="card-subtitle">Latest signals impacting this asset</div>
+                                </div>
+                            </div>
+                            
+                            <div class="news-list" id="newsList">
+                                <div class="news-item">
+                                    <div class="news-source">
+                                        <span class="source-badge">Bloomberg</span>
+                                        <span class="news-time">1 hour ago</span>
+                                    </div>
+                                    <div class="news-content">
+                                        Fed signals slower rate hikes, boosting gold prices.
+                                    </div>
+                                </div>
+                                
+                                <div class="news-item">
+                                    <div class="news-source">
+                                        <span class="source-badge">Reuters</span>
+                                        <span class="news-time">3 hours ago</span>
+                                    </div>
+                                    <div class="news-content">
+                                        Central bank gold purchases hit record highs in Q3.
+                                    </div>
+                                </div>
+                                
+                                <div class="news-item">
+                                    <div class="news-source">
+                                        <span class="source-badge">WSJ</span>
+                                        <span class="news-time">5 hours ago</span>
+                                    </div>
+                                    <div class="news-content">
+                                        Gold mine production declines in key regions.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="grid-col-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">Quick Actions</div>
+                                    <div class="card-subtitle">Trade this asset instantly</div>
+                                </div>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button class="btn btn-buy" id="buyBtn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Buy Now
+                                </button>
+                                <button class="btn btn-sell" id="sellBtn">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    Sell Now
+                                </button>
+                                <button class="btn btn-hold" id="holdBtn">
+                                    <i class="fas fa-pause-circle"></i>
+                                    Hold Position
+                                </button>
+                            </div>
+                            
+                            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155;">
+                                <div class="indicator">
+                                    <div>Current Position:</div>
+                                    <div class="indicator-value">No Position</div>
+                                </div>
+                                <div class="indicator">
+                                    <div>Recommended Action:</div>
+                                    <div class="indicator-value positive">BUY</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trade Signals Tab -->
+            <div id="signals" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Trade Signals</div>
+                            <div class="card-subtitle">AI-powered buy/sell signals for all assets</div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="icon-btn" id="refreshSignals"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active" data-subtab="all-signals">All Signals</div>
+                        <div class="tab" data-subtab="buy-signals">Buy Signals</div>
+                        <div class="tab" data-subtab="sell-signals">Sell Signals</div>
+                    </div>
+                    
+                    <div id="all-signals" class="tab-content active">
+                        <!-- Gold Signal -->
+                        <div class="signal-card signal-buy">
+                            <div class="signal-header">
+                                <div class="signal-title">
+                                    <i class="fas fa-gem"></i>
+                                    <span>Gold (XAU/USD) - STRONG BUY</span>
+                                </div>
+                                <div class="signal-strength strength-high">HIGH CONFIDENCE</div>
+                            </div>
+                            <div class="signal-content">
+                                <p>Gold shows strong bullish momentum with supply constraints and increasing demand. Technical indicators show oversold conditions with RSI at 28. Target: $1,850.</p>
+                                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                                    <div><strong>Entry:</strong> $1,832.45</div>
+                                    <div><strong>Target:</strong> $1,850</div>
+                                    <div><strong>Stop Loss:</strong> $1,810</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Apple Signal -->
+                        <div class="signal-card signal-hold">
+                            <div class="signal-header">
+                                <div class="signal-title">
+                                    <i class="fab fa-apple"></i>
+                                    <span>Apple (AAPL) - HOLD</span>
+                                </div>
+                                <div class="signal-strength strength-medium">MEDIUM CONFIDENCE</div>
+                            </div>
+                            <div class="signal-content">
+                                <p>Apple shows mixed signals with strong earnings but supply chain concerns. Wait for breakout above $175 for buy signal.</p>
+                                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                                    <div><strong>Current:</strong> $174.79</div>
+                                    <div><strong>Resistance:</strong> $175.50</div>
+                                    <div><strong>Support:</strong> $172.00</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Microsoft Signal -->
+                        <div class="signal-card signal-buy">
+                            <div class="signal-header">
+                                <div class="signal-title">
+                                    <i class="fab fa-microsoft"></i>
+                                    <span>Microsoft (MSFT) - BUY</span>
+                                </div>
+                                <div class="signal-strength strength-medium">MEDIUM CONFIDENCE</div>
+                            </div>
+                            <div class="signal-content">
+                                <p>Strong cloud growth and AI integration driving revenue. Technical breakout above $330 confirms bullish trend.</p>
+                                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                                    <div><strong>Entry:</strong> $329.82</div>
+                                    <div><strong>Target:</strong> $345</div>
+                                    <div><strong>Stop Loss:</strong> $322</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alerts Tab -->
+            <div id="alerts" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Alert Management</div>
+                            <div class="card-subtitle">Configure and monitor price alerts for all assets</div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="icon-btn" id="add-alert-btn"><i class="fas fa-plus"></i></button>
+                            <button class="icon-btn" id="clear-alerts"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="grid-col-8">
+                            <h3 style="margin-bottom: 15px;">Active Alerts</h3>
+                            <div class="alerts-list" id="alertsList">
+                                <div class="alert-item" data-stock="gold">
+                                    <div class="alert-icon warning">
+                                        <i class="fas fa-gem"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h4>Gold Price Alert</h4>
+                                        <p>Alert when Gold exceeds $1,850 (Current: $1,832.45)</p>
+                                        <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                            <span style="font-size: 12px; background: #334155; padding: 2px 8px; border-radius: 10px;">Gold</span>
+                                            <span style="font-size: 12px; background: #10b981; padding: 2px 8px; border-radius: 10px; color: white;">ACTIVE</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert-item" data-stock="apple">
+                                    <div class="alert-icon info">
+                                        <i class="fab fa-apple"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h4>Apple Price Drop</h4>
+                                        <p>Alert when Apple falls below $170 (Current: $174.79)</p>
+                                        <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                            <span style="font-size: 12px; background: #334155; padding: 2px 8px; border-radius: 10px;">AAPL</span>
+                                            <span style="font-size: 12px; background: #10b981; padding: 2px 8px; border-radius: 10px; color: white;">ACTIVE</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert-item" data-stock="microsoft">
+                                    <div class="alert-icon warning">
+                                        <i class="fab fa-microsoft"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h4>Microsoft Breakout</h4>
+                                        <p>Alert when Microsoft breaks above $335 (Current: $329.82)</p>
+                                        <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                            <span style="font-size: 12px; background: #334155; padding: 2px 8px; border-radius: 10px;">MSFT</span>
+                                            <span style="font-size: 12px; background: #f59e0b; padding: 2px 8px; border-radius: 10px; color: white;">PAUSED</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox">
+                                            <span class="slider"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid-col-4">
+                            <h3 style="margin-bottom: 15px;">Alert Statistics</h3>
+                            <div class="card">
+                                <div style="text-align: center; padding: 20px;">
+                                    <div style="font-size: 36px; font-weight: 700; margin-bottom: 10px;">3</div>
+                                    <div style="color: #94a3b8; margin-bottom: 20px;">Active Alerts</div>
+                                    
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                        <span>Price Alerts</span>
+                                        <span>2</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                        <span>Volume Alerts</span>
+                                        <span>1</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                        <span>Signal Alerts</span>
+                                        <span>0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card" style="margin-top: 20px;">
+                                <div style="padding: 20px;">
+                                    <h4 style="margin-bottom: 15px;">Create New Alert</h4>
+                                    <select style="width: 100%; padding: 10px; background: #334155; border: 1px solid #475569; border-radius: 6px; color: white; margin-bottom: 10px;">
+                                        <option value="gold">Gold (XAU/USD)</option>
+                                        <option value="apple">Apple (AAPL)</option>
+                                        <option value="microsoft">Microsoft (MSFT)</option>
+                                        <option value="google">Google (GOOGL)</option>
+                                        <option value="amazon">Amazon (AMZN)</option>
+                                        <option value="silver">Silver (XAG/USD)</option>
+                                        <option value="tesla">Tesla (TSLA)</option>
+                                    </select>
+                                    <input type="text" placeholder="Alert Price" style="width: 100%; padding: 10px; background: #334155; border: 1px solid #475569; border-radius: 6px; color: white; margin-bottom: 10px;">
+                                    <select style="width: 100%; padding: 10px; background: #334155; border: 1px solid #475569; border-radius: 6px; color: white; margin-bottom: 10px;">
+                                        <option value="above">Price Above</option>
+                                        <option value="below">Price Below</option>
+                                        <option value="volume">Volume Spike</option>
+                                    </select>
+                                    <button style="width: 100%; padding: 10px; background: #3b82f6; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Create Alert</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Settings</div>
+                            <div class="card-subtitle">Configure your trading platform</div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Real-time Data Updates</h4>
+                                <p>Enable real-time market data collection</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Auto-trading Signals</h4>
+                                <p>Automatically execute trades based on signals</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive alerts via email</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Sound Alerts</h4>
+                                <p>Play sound when alerts trigger</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Trading Limits</h4>
+                                <p>Set maximum trade size and risk limits</p>
+                            </div>
+                            <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Signal Sensitivity</h4>
+                                <p>Adjust sensitivity of trading signals</p>
+                            </div>
+                            <button class="icon-btn"><i class="fas fa-sliders-h"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/stocks-data.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
